@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kritik Tesis Simülatörü — 12 vardiya</title>
+<style>
+  :root{
+    --bg:#0a0d12; --panel:#111722; --line:#1f2937; --fg:#e6edf6; --dim:#8b98ab;
+    --ok:#2ecc8f; --warn:#f0a742; --bad:#ef5f5f; --accent:#4ea1ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#12203a 0%,var(--bg) 55%);
+       color:var(--fg);font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+       min-height:100vh;padding:22px 16px 60px}
+  .wrap{max-width:960px;margin:0 auto}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:20px;letter-spacing:-.3px;margin:0}
+  .sub{color:var(--dim);font-size:12px}
+  .hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+  .meter{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 11px}
+  .meter span{display:block;font-size:10px;letter-spacing:.8px;color:var(--dim);text-transform:uppercase}
+  .meter b{font-size:19px;letter-spacing:-.4px}
+  .bar{height:3px;background:#1b2330;border-radius:3px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);width:50%;transition:width .4s}
+  .stage{border:1px solid var(--line);background:linear-gradient(180deg,#121a27,#0e141d);border-radius:14px;
+         padding:18px;min-height:260px}
+  .tag{display:inline-block;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);
+       border:1px solid var(--line);border-radius:20px;padding:2px 9px;margin-bottom:10px}
+  h2{font-size:17px;margin:0 0 8px;letter-spacing:-.2px}
+  p{color:#cdd7e4;margin:0 0 12px}
+  .choices{display:grid;gap:8px}
+  button.choice{text-align:left;background:#131c29;border:1px solid #243044;color:var(--fg);
+    padding:11px 13px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;transition:.15s}
+  button.choice:hover{border-color:var(--accent);background:#16223480;transform:translateX(2px)}
+  button.choice:disabled{opacity:.45;cursor:default;transform:none}
+  .feedback{margin-top:12px;border-left:3px solid var(--accent);padding:10px 12px;background:#0f1826;border-radius:0 8px 8px 0}
+  .feedback.good{border-color:var(--ok)} .feedback.mid{border-color:var(--warn)} .feedback.bad{border-color:var(--bad)}
+  .feedback b{display:block;margin-bottom:3px}
+  .feedback a{color:var(--accent)}
+  .ticker{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#0c121a;padding:8px 11px;
+    font-size:11.5px;color:var(--dim);height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .card{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--panel)}
+  .card b{font-size:26px;letter-spacing:-.6px;display:block}
+  .card span{font-size:11px;color:var(--dim)}
+  .grade{font-size:44px;letter-spacing:-2px;margin:0}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{background:var(--accent);color:#06121f;border:0;border-radius:9px;padding:10px 15px;font:inherit;
+       font-weight:700;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:400}
+  footer{margin-top:26px;color:var(--dim);font-size:11.5px}
+  footer a{color:var(--accent)}
+  @media(max-width:600px){.hud{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>KRİTİK TESİS SİMÜLATÖRÜ</h1>
+    <div class="sub">12 vardiya · kararların tesisi ayakta tutar · her hata bir kontrol listesine bağlanır</div>
+  </div>
+  <div class="sub" id="clock">--:--</div>
+</header>
+
+<div class="hud">
+  <div class="meter"><span>Erişilebilirlik</span><b id="m-avail">100.0%</b><div class="bar"><i id="b-avail" style="background:var(--ok)"></i></div></div>
+  <div class="meter"><span>PUE</span><b id="m-pue">1.42</b><div class="bar"><i id="b-pue" style="background:var(--accent)"></i></div></div>
+  <div class="meter"><span>Denetim hazırlığı</span><b id="m-audit">70</b><div class="bar"><i id="b-audit" style="background:var(--warn)"></i></div></div>
+  <div class="meter"><span>Risk</span><b id="m-risk">20</b><div class="bar"><i id="b-risk" style="background:var(--bad)"></i></div></div>
+  <div class="meter"><span>Vardiya</span><b id="m-shift">1/12</b><div class="bar"><i id="b-shift" style="width:8%"></i></div></div>
+</div>
+
+<div class="stage" id="stage"></div>
+<div class="ticker" id="ticker">SİSTEM: tüm alt sistemler nominal · ekonomizer devrede · jeneratör test bekliyor</div>
+
+<footer>
+  Her senaryo <a href="index.html">dc-field-kit</a> kontrol listelerinden birine karşılık gelir.
+  Simülasyon eğitim amaçlıdır; gerçek tesis prosedürünün ve yerel mevzuatın yerine geçmez.
+</footer>
+</div>
+
+<script>
+(function(){
+  var S = {avail:100, pue:1.42, audit:70, risk:20, shift:0, log:[]};
+  var scenarios = [
+    {tag:"02:14 · chiller arızası", title:"B2 chiller arıza verdi. N+1 var.",
+     text:"Alarm panele düştü, soğuk koridor sıcaklığı 2 dakikada 1.8 °C yükseldi. Vardiyada tek mühendis var.",
+     choices:[
+       {t:"EOP'yi aç, yedek chillera geç, sıcaklığı 10 dakika izle, olay kaydı aç", good:1,
+        fb:"Doğru sıra: prosedür → yedekleme → doğrulama → kayıt. Kanıt doğdu.", d:{risk:-8,audit:+6,avail:0}, doc:"eop"},
+       {t:"Yedek chillera geç, kaydı sonra tutarım", good:0,
+        fb:"Soğutma kurtuldu ama kanıt yok; ertesi hafta aynı arıza 'ilk kez oluyor' diye tartışılır.", d:{risk:+4,audit:-8}, doc:"incident-log"},
+       {t:"Sıcaklık kritik eşiğe gelene kadar bekle", good:-1,
+        fb:"Bekleme süresi SLA'yı yaktı; sıcak nokta oluştu.", d:{avail:-0.9,risk:+14,audit:-4}, doc:"setpoint-policy"}
+     ]},
+    {tag:"09:40 · aylık kapanış", title:"PUE 1.68 çıktı, geçen ay 1.45'ti.",
+     text:"Ölçüm noktaları tam. Ekonomizer üç gün devre dışı kalmış görünüyor.",
+     choices:[
+       {t:"Ekonomizer kaydını incele, dönemi ayır, sapmayı gerekçesiyle raporla", good:1,
+        fb:"Sapma açıklandı, yıllık rapor savunulabilir. Karşılaştırma geçerliliğini korudu.", d:{audit:+8,risk:-3}, doc:"pue-monthly-close"},
+       {t:"Değeri düzelt, ekonomizer satırını rapora koyma", good:-1,
+        fb:"Rapor denetimde düşer: ölçüm var, kayıt yok, gerekçe yok.", d:{audit:-18,risk:+10}, doc:"pue-boundary"},
+       {t:"PUE'yi güç ortalamasından yeniden hesapla", good:-1,
+        fb:"Yöntem değişti; iki ay artık karşılaştırılamaz.", d:{audit:-10,risk:+6}, doc:"pue-monthly-close"}
+     ]},
+    {tag:"11:05 · kapasite talebi", title:"Müşteri 200 kW istiyor. Salon %85 dolu.",
+     text:"Satış imzalamak istiyor. Soğutma ve PDU tarafında gerçek durum net değil.",
+     choices:[
+       {t:"Ölçümlü kapasite tablosu çıkar, kısmi kabul + yatırım planı öner", good:1,
+        fb:"Karar veriye dayandı; hem gelir hem risk yönetildi.", d:{audit:+7,risk:-6}, doc:"capacity-review"},
+       {t:"Kabul et, darboğazı sonra çözeriz", good:-1,
+        fb:"Taahhüt verildi, kapasite yok. Yaz aylarında sıcak nokta ve SLA ihlali.", d:{risk:+18,avail:-0.4,audit:-6}, doc:"capacity-review"},
+       {t:"Reddet, gerekçe yazma", good:0,
+        fb:"Risk yok ama iş de yok; gerekçesiz ret yönetimde 'yapamadı' olarak okunur.", d:{audit:-3}, doc:"capacity-review"}
+     ]},
+    {tag:"14:20 · tedarikçi ziyareti", title:"Servis teknisyeni refakatsiz B koridorunda.",
+     text:"Kartı var, iş emri var, ama refakatçi yemekte. Bir rack'in kapağı açık.",
+     choices:[
+       {t:"İşi durdur, refakatçi gelene kadar bekle, olay kaydı aç", good:1,
+        fb:"Fiziksel güvenlik kuralı çalıştı; kayıt denetimde kanıt olur.", d:{audit:+6,risk:-6}, doc:"vendor-escort"},
+       {t:"Sorun yok, işini bitirsin", good:-1,
+        fb:"Kapsam dışı erişim riski. Aynı açık bir gün gerçek ihlale dönüşür.", d:{risk:+12,audit:-8}, doc:"vendor-escort"},
+       {t:"Kapağı kapattır, devam etsin", good:0,
+        fb:"Kısmi önlem: fiziksel risk azaldı, refakat kuralı hâlâ ihlal.", d:{risk:+4,audit:-3}, doc:"access-control"}
+     ]},
+    {tag:"16:00 · fiber kabul", title:"OTDR'de bir splice 0.7 dB kayıp gösteriyor.",
+     text:"Tasarım bütçesi splice başına 0.1 dB. Yüklenici 'ölçüm cihazı kalibrasyonsuz' diyor.",
+     choices:[
+       {t:"İki yönlü yeniden ölç, kalibrasyonu sor, bütçe aşılıyorsa NCR aç", good:1,
+        fb:"Ölçüm doğrulandı, sapma kayda geçti; kabul şartlı ve savunulabilir.", d:{audit:+8,risk:-4}, doc:"fiber-otdr"},
+       {t:"Kabul et, sonra düzeltiriz", good:-1,
+        fb:"Kayıp bütçesi aşıldı; ileride link marjı kalmadı.", d:{risk:+10,audit:-6}, doc:"fiber-otdr"},
+       {t:"Reddet, ölçüm yapmadan", good:-1,
+        fb:"Gerekçesiz ret; yüklenici haklı çıkarsa itibar kaybı.", d:{audit:-6}, doc:"itp-plan"}
+     ]},
+    {tag:"18:30 · yedek parça", title:"UPS batarya bankası 4. yılında, kapasite testi %71.",
+     text:"Üretici değişim öneriyor. Bütçe yılı kapandı, acil alım zor.",
+     choices:[
+       {t:"Risk kaydı aç, kademeli değişim planı ve izleme sıkılaştırması", good:1,
+        fb:"Risk kabulü yazılı; karar denetimde savunulur, bütçe dönemine taşınır.", d:{audit:+6,risk:+3}, doc:"spare-parts"},
+       {t:"Test aralığını uzat, sorun görünmesin", good:-1,
+        fb:"Kanıt üretimi durduruldu; arıza anında autonomi yok.", d:{risk:+16,audit:-12}, doc:"ups-battery"},
+       {t:"Hemen tamamını değiştir", good:0,
+        fb:"Teknik olarak güvenli, bütçe dışı; gerekçe yazılmadıysa yönetim reddeder.", d:{risk:-6,audit:+2}, doc:"spare-parts"}
+     ]},
+    {tag:"22:10 · siber olay", title:"BMS ağında olağan dışı oturum. Kapsam belirsiz.",
+     text:"Saat 22:10. Olayın 'önemli' olup olmadığı henüz net değil.",
+     choices:[
+       {t:"Olayı aç, ilk uyarıyı 24 saat kuralına göre hazırla, kapsamı ölç", good:1,
+        fb:"Süre işlemeye başladı; eksik bilgi sonra tamamlanır, gecikme affedilmez.", d:{audit:+9,risk:-5}, doc:"incident-24-72"},
+       {t:"Önce tam kapsamı öğren, sonra bildir", good:-1,
+        fb:"72 saatlik pencere kapandı; usul ihlali doğdu.", d:{audit:-15,risk:+10}, doc:"nis2-gap"},
+       {t:"İç ekip çözer, bildirim gerekmez", good:-1,
+        fb:"Yasal yükümlülük atlandı; olay sonradan ortaya çıkarsa kat kat ağır.", d:{audit:-20,risk:+14}, doc:"nis2-gap"}
+     ]},
+    {tag:"23:40 · değişiklik", title:"Yama sonrası BMS'in yarısı görünmüyor.",
+     text:"MOP'un 6. adımı atlanmış: servis yeniden başlatma sırası.",
+     choices:[
+       {t:"DUR. Rollback adımını uygula, olay kaydı aç, MOP'u revize et", good:1,
+        fb:"Kontrollü geri dönüş; kayıp sınırlı, kök neden kayıtlı.", d:{avail:-0.2,audit:+8,risk:-4}, doc:"mop"},
+       {t:"Kalan sistemlerle devam et, sabah düzeltilir", good:-1,
+        fb:"Gece boyunca yarım izleme; sabaha kadar görünmeyen sıcaklık artışı.", d:{risk:+15,avail:-0.3}, doc:"change-window"},
+       {t:"Aynı adımı tekrar dene", good:0,
+        fb:"Bazen çalışır; ama tekrarlayan deneme kök nedeni gizler.", d:{risk:+6,audit:-4}, doc:"patch-baseline"}
+     ]},
+    {tag:"01:20 · jeneratör testi", title:"Aylık jeneratör yük testi başarısız: 30 saniyede devir alamadı.",
+     text:"Yakıt seviyesi iyi, akü gerilimi sınırda. Yedek jeneratör yok.",
+     choices:[
+       {t:"Testi tekrarla, akü ve marş devresini ölç, arıza kaydı aç, yük planını gözden geçir", good:1,
+        fb:"Arıza belgelendi; yük atma planı güncellendi.", d:{audit:+7,risk:-3}, doc:"eop"},
+       {t:"Testi geçen ayın kaydıyla kapat", good:-1,
+        fb:"Kanıt sahte; denetimde tarih tutmaz.", d:{audit:-18,risk:+12}, doc:"backup-restore"},
+       {t:"Sorunu üreticiye bırak, kayıt açma", good:0,
+        fb:"Servis gelir ama kurum hafızası oluşmaz.", d:{risk:+5,audit:-5}, doc:"incident-log"}
+     ]},
+    {tag:"03:00 · vardiya devri", title:"Devralan ekip 'bir şey yok' diyor, sen biliyorsun ki var.",
+     text:"Yarım kalan bir MOP ve açık bir NCR var. Devir formu boş.",
+     choices:[
+       {t:"Formu doldur, açık işleri sahiplendir, ölçümleri göster, imzala", good:1,
+        fb:"Bilgi kaybolmadı; sabah vardiyası aynı yerden devam etti.", d:{audit:+6,risk:-4}, doc:"shift-handover"},
+       {t:"Sözlü anlat, formu boş bırak", good:-1,
+        fb:"Yazısız devir buharlaşır; iş ertesi gün tekrar keşfedilir.", d:{risk:+8,audit:-6}, doc:"shift-handover"},
+       {t:"Kendin bitir, devretme", good:0,
+        fb:"İş bitti ama vardiya süresi aşıldı; yorgunluk riski.", d:{risk:+3,audit:-2}, doc:"sop"}
+     ]},
+    {tag:"10:15 · enerji", title:"Yönetim 'PUE'yi 1.3'e indirin' diyor. Bütçe yok.",
+     text:"Ölçümler var, sınır tanımlı, ekonomizer kısmen kullanılıyor.",
+     choices:[
+       {t:"Ölçüme dayalı 3 fırsat çıkar: set-point, ekonomizer saati, hava akışı; her birinin kWh etkisini ölç", good:1,
+        fb:"Yatırımsız kazanç kanıtlandı; iddia ölçüye dayanıyor.", d:{pue:-0.12,audit:+6}, doc:"enms-review"},
+       {t:"'Altyapı eski' diye raporla", good:-1,
+        fb:"Gerekçe değil bahane; yönetim bütçeyi yine vermez.", d:{audit:-6}, doc:"setpoint-policy"},
+       {t:"Set-point'i hemen 2 °C düşür", good:0,
+        fb:"Enerji düştü ama ekipman şartları ve garanti riski kontrol edilmedi.", d:{pue:-0.15,risk:+7}, doc:"setpoint-policy"}
+     ]},
+    {tag:"17:00 · devir-teslim", title:"Proje kapanışı: punch list 14 madde, işletme imzalamıyor.",
+     text:"Yüklenici 'sonra hallederiz' diyor. Garanti süresi yarın başlıyor.",
+     choices:[
+       {t:"Açık maddeleri tarihli/sahipli yaz, şartlı kabul tutanağı, garanti başlangıcını buna bağla", good:1,
+        fb:"Sorumluluk netleşti; altı ay sonra tartışma çıkmaz.", d:{audit:+9,risk:-5}, doc:"handover"},
+       {t:"İşletmeyi ikna et, imzayı al", good:-1,
+        fb:"İmza alındı, kanıt yok; açık maddeler sahipsiz kaldı.", d:{audit:-10,risk:+9}, doc:"handover"},
+       {t:"Yükleniciye sözlü söz ver", good:-1,
+        fb:"Sözlü taahhüt sözleşme değildir.", d:{audit:-8,risk:+6}, doc:"fat-factory-acceptance"}
+     ]}
+  ];
+  var el = {
+    stage:document.getElementById("stage"), ticker:document.getElementById("ticker"),
+    clock:document.getElementById("clock")
+  };
+  function setClock(){var d=new Date();el.clock.textContent=d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});}
+  setClock(); setInterval(setClock, 30000);
+
+  function paint(){
+    document.getElementById("m-avail").textContent=S.avail.toFixed(1)+"%";
+    document.getElementById("m-pue").textContent=S.pue.toFixed(2);
+    document.getElementById("m-audit").textContent=Math.max(0,Math.round(S.audit));
+    document.getElementById("m-risk").textContent=Math.max(0,Math.round(S.risk));
+    document.getElementById("m-shift").textContent=Math.min(S.shift+1,12)+"/12";
+    document.getElementById("b-avail").style.width=Math.max(0,Math.min(100,S.avail))+"%";
+    document.getElementById("b-pue").style.width=Math.max(0,Math.min(100,(S.pue-1)/1.2*100))+"%";
+    document.getElementById("b-audit").style.width=Math.max(0,Math.min(100,S.audit))+"%";
+    document.getElementById("b-risk").style.width=Math.max(0,Math.min(100,S.risk))+"%";
+    document.getElementById("b-shift").style.width=(Math.min(S.shift,12)/12*100)+"%";
+  }
+
+  function render(){
+    if(S.shift>=scenarios.length){return finish();}
+    var sc=scenarios[S.shift];
+    el.stage.innerHTML='<span class="tag">'+sc.tag+'</span><h2>'+sc.title+'</h2><p>'+sc.text+'</p><div class="choices"></div>';
+    var host=el.stage.querySelector(".choices");
+    sc.choices.forEach(function(c,i){
+      var b=document.createElement("button");
+      b.className="choice"; b.textContent=c.t;
+      b.onclick=function(){pick(sc,c,i,b);};
+      host.appendChild(b);
+    });
+    paint();
+  }
+
+  function pick(sc,c,idx,btn){
+    var buttons=el.stage.querySelectorAll("button.choice");
+    buttons.forEach(function(b){b.disabled=true;});
+    if(c.good>0){btn.style.borderColor="var(--ok)";}
+    else if(c.good<0){btn.style.borderColor="var(--bad)";}
+    else {btn.style.borderColor="var(--warn)";}
+    for(var k in (c.d||{})){
+      if(k==="avail") S.avail=Math.max(0,S.avail+c.d.avail);
+      if(k==="pue") S.pue=Math.max(1.05,S.pue+c.d.pue);
+      if(k==="audit") S.audit=Math.max(0,Math.min(100,S.audit+c.d.audit));
+      if(k==="risk") S.risk=Math.max(0,Math.min(100,S.risk+c.d.risk));
+    }
+    var cls=c.good>0?"good":(c.good<0?"bad":"mid");
+    var fb=document.createElement("div");
+    fb.className="feedback "+cls;
+    fb.innerHTML="<b>"+(c.good>0?"Doğru karar":(c.good<0?"Riskli karar":"Kısmi"))+"</b>"+c.fb+
+      ' <a href="'+c.doc+'.html">→ ilgili kontrol listesi</a>';
+    el.stage.appendChild(fb);
+    S.log.push({good:c.good, doc:c.doc});
+    el.ticker.textContent="KAYIT: vardiya "+(S.shift+1)+" · "+c.fb;
+    var next=document.createElement("div"); next.className="row";
+    var nb=document.createElement("button"); nb.className="btn";
+    nb.textContent = (S.shift+1>=scenarios.length) ? "Vardiya raporunu gör" : "Sonraki vardiya";
+    nb.onclick=function(){S.shift++; render();};
+    next.appendChild(nb); el.stage.appendChild(next);
+    paint();
+  }
+
+  function finish(){
+    var good=S.log.filter(function(x){return x.good>0;}).length;
+    var bad=S.log.filter(function(x){return x.good<0;}).length;
+    var score=Math.round(Math.max(0,Math.min(100, S.audit*0.6 + S.avail*0.25 + (100-S.risk)*0.15)));
+    var grade = score>=90?"A":score>=80?"B":score>=70?"C":score>=55?"D":"E";
+    var tone = score>=80?"var(--ok)":score>=65?"var(--warn)":"var(--bad)";
+    el.stage.innerHTML=
+      '<span class="tag">vardiya raporu · 12/12</span>'+
+      '<h2>Sonuç: <span style="color:'+tone+'">'+grade+'</span></h2>'+
+      '<div class="score">'+
+        '<div class="card"><b>'+score+'</b><span>genel puan</span></div>'+
+        '<div class="card"><b>'+good+'/12</b><span>doğru karar</span></div>'+
+        '<div class="card"><b>'+bad+'</b><span>riskli karar</span></div>'+
+        '<div class="card"><b>'+S.avail.toFixed(1)+'%</b><span>erişilebilirlik</span></div>'+
+        '<div class="card"><b>'+S.pue.toFixed(2)+'</b><span>PUE</span></div>'+
+        '<div class="card"><b>'+Math.round(S.audit)+'</b><span>denetim hazırlığı</span></div>'+
+      '</div>'+
+      '<p>Bu simülasyonun amacı mükemmel skor değil: hangi kararın hangi kanıtı ürettiğini görmek. '+
+      'Riskli kararların bağlandığı kontrol listeleri aşağıda.</p>'+
+      '<div class="choices" id="recs"></div>'+
+      '<div class="row"><button class="btn" id="again">Baştan oyna</button>'+
+      '<a class="btn ghost" href="index.html" style="text-decoration:none">50 kontrol listesine dön</a></div>';
+    var uniq={}, recs=[];
+    S.log.forEach(function(x){ if(x.good<1 && !uniq[x.doc]){uniq[x.doc]=1; recs.push(x.doc);} });
+    var host=document.getElementById("recs");
+    if(!recs.length){host.innerHTML='<p style="color:var(--ok)">Riskli karar yok — bu nadir.</p>';}
+    recs.forEach(function(d){
+      var a=document.createElement("a"); a.className="choice"; a.href=d+".html";
+      a.textContent="↳ "+d.replace(/-/g," "); host.appendChild(a);
+    });
+    document.getElementById("again").onclick=function(){
+      S={avail:100,pue:1.42,audit:70,risk:20,shift:0,log:[]}; render();
+    };
+    paint();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

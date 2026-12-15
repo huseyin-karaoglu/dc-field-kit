@@ -30,8 +30,9 @@ class KitTest(unittest.TestCase):
         rc = build.build()
         self.assertEqual(rc, 0)
         index = (build.OUT / "index.html").read_text(encoding="utf-8")
-        links = re.findall(r'href="([a-z0-9-]+)\.html"', index)
-        self.assertEqual(len(links), 50)
+        links = sorted(set(re.findall(r'href="([a-z0-9-]+)\.html"', index)) - {"sim"})
+        self.assertEqual(len(links), 50)  # harita/hero tekrarları tekilleştirilir
+        self.assertTrue((build.OUT / "sim.html").exists(), "sim.html kopyalanmadı")
         for link in links[:5]:
             page = (build.OUT / f"{link}.html").read_text(encoding="utf-8")
             self.assertIn("Amaç", page)

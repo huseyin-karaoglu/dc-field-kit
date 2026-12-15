@@ -14,12 +14,42 @@ ul.docs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1f
 ul.docs li{padding:4px 0;border-bottom:1px dotted #e2e6ec} a{color:#2f6fdb;text-decoration:none}
 a:hover{text-decoration:underline} .n{color:#5c6775;font-size:12.5px}
 footer{margin-top:36px;color:#5c6775;font-size:12.5px}
+.hero{border:1px solid #cfe0f7;background:linear-gradient(135deg,#f2f7ff,#eefbff);border-radius:14px;
+padding:16px 18px;margin:0 0 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero b{display:block;font-size:16px;letter-spacing:-.2px}
+.hero span{font-size:12.5px;color:#41506a}
+.hero a{background:#1b6bd6;color:#fff;text-decoration:none;padding:10px 15px;border-radius:9px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 26px}
+.map div{border:1px solid #e2e6ec;border-radius:10px;padding:9px 10px;position:relative;min-height:96px}
+.map div:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;color:#9aa8bd;font-size:13px}
+.map h3{margin:0 0 3px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#41506a}
+.map p{margin:0 0 6px;font-size:11px;color:#5c6775}
+.map a{display:block;font-size:11.5px;color:#2f6fdb;text-decoration:none;line-height:1.5}
+@media (max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media (prefers-color-scheme:dark){.hero{border-color:#243044;background:linear-gradient(135deg,#111b2b,#0f1d22)}.hero span{color:#9fb0c9}.map div{border-color:#242a33}.map h3{color:#9fb0c9}}
 @media (max-width:700px){ul.docs{grid-template-columns:1fr}}
 @media (prefers-color-scheme:dark){body{background:#0f1115;color:#e7e9ee}h2{border-color:#242a33}ul.docs li{border-color:#242a33}.stats div{border-color:#242a33}}
 </style></head><body>
 <h1>dc-field-kit</h1>
 <p class="sub">Kritik tesis ve veri merkezi operasyonları için saha kontrol listeleri.
 Şablon niteliğindedir: projeye, tesis tipine ve yerel mevzuata göre uyarlanır.</p>
+<div class="hero">
+  <div><b>Tesisin 12 vardiyasını yönet: simülatör</b>
+  <span>Chiller arızası, PUE sapması, refakatsiz tedarikçi, 24 saat bildirimi… Her karar bir kontrol listesine bağlanır.</span></div>
+  <a href="sim.html">Simülasyonu başlat →</a>
+</div>
+<div class="map">
+  <div><h3>1 · Planla</h3><p>kapsam, ITP</p>
+    <a href="itp-plan.html">ITP hazırlama</a><a href="fat-factory-acceptance.html">FAT planı</a></div>
+  <div><h3>2 · Devreye al</h3><p>test, kanıt</p>
+    <a href="sat-site-acceptance.html">SAT kabulü</a><a href="loop-check.html">Loop check</a><a href="handover.html">Devir-teslim</a></div>
+  <div><h3>3 · İşlet</h3><p>vardiya, MOP</p>
+    <a href="mop.html">MOP yazımı</a><a href="shift-handover.html">Vardiya devri</a><a href="incident-log.html">Olay kaydı</a></div>
+  <div><h3>4 · İyileştir</h3><p>enerji, denetim</p>
+    <a href="pue-monthly-close.html">PUE kapanışı</a><a href="nis2-gap.html">NIS2 gap</a><a href="capacity-review.html">Kapasite</a></div>
+  <div><h3>5 · Kapat</h3><p>arşiv, imha</p>
+    <a href="decommission.html">Devreden çıkarma</a><a href="backup-restore.html">Geri dönüş testi</a></div>
+</div>
 <div class="stats">
   <div><b>50</b><span>kontrol listesi</span></div>
   <div><b>400</b><span>toplam adım</span></div>
