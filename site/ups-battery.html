@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPS ve batarya devreye alma — dc-field-kit</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0 auto;max-width:820px;padding:32px 22px 60px;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1b2430}
+a{color:#2f6fdb} .kicker{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#5c6775}
+h1{font-size:27px;letter-spacing:-.5px;margin:6px 0 4px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#5c6775;margin:26px 0 8px;border-bottom:1px solid #e2e6ec;padding-bottom:5px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:.9em}
+li{margin:3px 0} footer{margin-top:40px;color:#5c6775;font-size:12.5px}
+@media (prefers-color-scheme:dark){body{background:#0f1115;color:#e7e9ee}h2{border-color:#242a33}code{background:#1b2028}}
+</style></head><body>
+<p class="kicker">Devreye Alma · ups-battery</p>
+<h1>UPS ve batarya devreye alma</h1>
+<h2>Amaç</h2>
+<p>UPS&#x27;in transfer, autonomi ve batarya sağlığının tasarım şartlarını karşıladığını ölçümle göstermek.</p>
+<h2>Ne zaman</h2>
+<p>UPS montajı ve batarya bağlantısı tamamlandığında; kritik yük bağlanmadan önce.</p>
+<h2>Sahip</h2>
+<p>Elektrik devreye alma mühendisi; batarya testinde üretici/akredite servis.</p>
+<h2>Girdiler</h2>
+<ul>
+<li>UPS veri sayfası ve ayar listesi</li>
+<li>Batarya hesabı (autonomi)</li>
+<li>Yük planı</li>
+</ul>
+<h2>Adımlar</h2>
+<ul>
+<li>1. Giriş/çıkış gerilim, frekans ve faz sırası ölçümlerini yap.</li>
+<li>2. Transfer testleri: şebeke→inverter, inverter→bypass, manuel bypass; süreleri ölç.</li>
+<li>3. Batarya testi: kapasite testi (uygun yöntemle), hücre gerilimleri ve sıcaklık kaydı.</li>
+<li>4. Autonomi testini hesaplanan yükle doğrula; sonucu tasarımla karşılaştır.</li>
+<li>5. Alarm ve haberleşme testleri (dry contact, SNMP, BMS).</li>
+<li>6. Yük kademeli bağlanırken çıkış regülasyonunu izle.</li>
+<li>7. Batarya odası havalandırma ve sıcaklık kontrolünü doğrula.</li>
+<li>8. Test kayıtlarını ve ayar listesini imzalı arşivle.</li>
+</ul>
+<h2>Kabul kanıtı</h2>
+<ul>
+<li>Transfer süresi ölçümleri</li>
+<li>Batarya kapasite/autonomi test raporu</li>
+<li>Alarm-haberleşme test kaydı</li>
+</ul>
+<h2>Tuzaklar</h2>
+<ul>
+<li>Kapasite testini kısa süreli yapıp &#x27;batarya iyi&#x27; demek; yaşlanma görünmez.</li>
+<li>Batarya sıcaklığını kaydetmemek; ömür hesabı ve garanti tartışması çıkar.</li>
+<li>Bypass transferinde yükün etkilenip etkilenmediğini kontrol etmemek.</li>
+</ul>
+<h2>Kaynak</h2>
+<p>IEC 62040 (UPS), IEEE 450 (kurşun-asit batarya bakım/test), üretici devreye alma prosedürü.</p>
+<footer>dc-field-kit · şablon: projeye ve yerel mevzuata göre uyarlanır · <a href="../index.html">tüm listeler</a></footer>
+</body></html>

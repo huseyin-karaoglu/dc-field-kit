@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop check ve sinyal doğrulama — dc-field-kit</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0 auto;max-width:820px;padding:32px 22px 60px;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1b2430}
+a{color:#2f6fdb} .kicker{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#5c6775}
+h1{font-size:27px;letter-spacing:-.5px;margin:6px 0 4px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#5c6775;margin:26px 0 8px;border-bottom:1px solid #e2e6ec;padding-bottom:5px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:.9em}
+li{margin:3px 0} footer{margin-top:40px;color:#5c6775;font-size:12.5px}
+@media (prefers-color-scheme:dark){body{background:#0f1115;color:#e7e9ee}h2{border-color:#242a33}code{background:#1b2028}}
+</style></head><body>
+<p class="kicker">Devreye Alma · loop-check</p>
+<h1>Loop check ve sinyal doğrulama</h1>
+<h2>Amaç</h2>
+<p>Saha cihazından kontrol sistemine kadar her sinyalin doğru adres, doğru ölçek ve doğru yönde çalıştığını kanıtlamak.</p>
+<h2>Ne zaman</h2>
+<p>Montaj ve kablaj tamamlandığında, fonksiyonel testlerden önce.</p>
+<h2>Sahip</h2>
+<p>Devreye alma mühendisi; enstrümantasyon ve kontrol ekibi birlikte.</p>
+<h2>Girdiler</h2>
+<ul>
+<li>Sinyal listesi (tag, tip, aralık, adres)</li>
+<li>Kablaj ve terminal listesi</li>
+<li>Kalibrasyon sertifikaları</li>
+</ul>
+<h2>Adımlar</h2>
+<ul>
+<li>1. Sinyal listesini kontrol sistemi veritabanıyla karşılaştır; eksik/fazla tag&#x27;i işaretle.</li>
+<li>2. Analog girişlerde 3 nokta enjeksiyonu yap (alt, orta, üst) ve okunan değeri kaydet.</li>
+<li>3. Analog çıkışlarda komut ver, sahadaki hareketi ölç.</li>
+<li>4. Dijital girişlerde saha kontaktını tetikle, durum değişimini gör.</li>
+<li>5. Dijital çıkışlarda komut ver, röle/valve hareketini doğrula.</li>
+<li>6. Ölçek, birim, deadband ve filtre ayarlarını kontrol et.</li>
+<li>7. Hatalı noktaları etiketle ve düzeltme sonrası yeniden test et.</li>
+<li>8. Sonuçları imzalı loop check formuna işle ve tag bazında arşivle.</li>
+</ul>
+<h2>Kabul kanıtı</h2>
+<ul>
+<li>Tag bazında imzalı loop check formları</li>
+<li>Enjeksiyon değerleri ve okunan değerler</li>
+<li>Açık hataların listesi ve kapanış kanıtı</li>
+</ul>
+<h2>Tuzaklar</h2>
+<ul>
+<li>Aynı sinyali iki kez test edip &#x27;tamam&#x27; demek; adres karışıklığı sahada alarm üretir.</li>
+<li>Yalnız ekrandaki değere bakmak; saha cihazına gitmeden doğrulama yapılmaz.</li>
+<li>Ölçek hatasını (0-10 V / 4-20 mA) gözden kaçırmak; tüm eğri kayar.</li>
+</ul>
+<h2>Kaynak</h2>
+<p>Sinyal listesi ve kontrol sistemi dokümantasyonu; ISA-5.1 gösterim standardı (tag isimlendirme).</p>
+<footer>dc-field-kit · şablon: projeye ve yerel mevzuata göre uyarlanır · <a href="../index.html">tüm listeler</a></footer>
+</body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Point-to-point I/O testi — dc-field-kit</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0 auto;max-width:820px;padding:32px 22px 60px;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1b2430}
+a{color:#2f6fdb} .kicker{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#5c6775}
+h1{font-size:27px;letter-spacing:-.5px;margin:6px 0 4px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#5c6775;margin:26px 0 8px;border-bottom:1px solid #e2e6ec;padding-bottom:5px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:.9em}
+li{margin:3px 0} footer{margin-top:40px;color:#5c6775;font-size:12.5px}
+@media (prefers-color-scheme:dark){body{background:#0f1115;color:#e7e9ee}h2{border-color:#242a33}code{background:#1b2028}}
+</style></head><body>
+<p class="kicker">Devreye Alma · point-to-point</p>
+<h1>Point-to-point I/O testi</h1>
+<h2>Amaç</h2>
+<p>Her I/O noktasının fiziksel terminalden kontrol kartına kadar tek tek doğrulanmasını kayıt altına almak.</p>
+<h2>Ne zaman</h2>
+<p>Loop check öncesi veya onunla birlikte; kablajın yeni yapıldığı her durumda.</p>
+<h2>Sahip</h2>
+<p>Devreye alma teknisyeni; kontrol mühendisi gözetiminde.</p>
+<h2>Girdiler</h2>
+<ul>
+<li>I/O listesi ve marshalling çizimleri</li>
+<li>Kablo etiketleri</li>
+<li>Test formu</li>
+</ul>
+<h2>Adımlar</h2>
+<ul>
+<li>1. Pano ve marshalling bağlantılarını çizimle karşılaştır.</li>
+<li>2. Her noktayı terminale sinyal vererek (veya kontak kapatarak) test et.</li>
+<li>3. Kontrol kartındaki LED/durum göstergesini ve yazılım tarafını birlikte doğrula.</li>
+<li>4. Nokta numarası, kart kanalı ve adres eşleşmesini forma yaz.</li>
+<li>5. Yanlış etiketli kabloları düzelt ve etiketi yenile.</li>
+<li>6. Tekrarlı testte aynı sonucu aldığını doğrula.</li>
+<li>7. Test edilmeyen nokta kalmadığını sayarak kanıtla (toplam = test edilen).</li>
+<li>8. Formu imzala, dijital kopyayı sisteme yükle.</li>
+</ul>
+<h2>Kabul kanıtı</h2>
+<ul>
+<li>Toplam nokta sayısı = test edilen nokta sayısı kanıtı</li>
+<li>İmzalı I/O test formları</li>
+<li>Düzeltilen etiket/bağlantı listesi</li>
+</ul>
+<h2>Tuzaklar</h2>
+<ul>
+<li>Nokta sayısını &#x27;yaklaşık&#x27; kapatmak; eksik kalan nokta devreye almada bulunur.</li>
+<li>Toprak/ekran bağlantısını test etmemek; gürültü sonradan &#x27;gizemli arıza&#x27; olur.</li>
+<li>Test formunu tek kişinin doldurup ikinci imza olmaması.</li>
+</ul>
+<h2>Kaynak</h2>
+<p>Marshalling çizimleri; IEC 61131-3 (kontrol programlama) terminolojisi; tesis test prosedürü.</p>
+<footer>dc-field-kit · şablon: projeye ve yerel mevzuata göre uyarlanır · <a href="../index.html">tüm listeler</a></footer>
+</body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Güvenlik duvarı kural gözden geçirmesi — dc-field-kit</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0 auto;max-width:820px;padding:32px 22px 60px;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1b2430}
+a{color:#2f6fdb} .kicker{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#5c6775}
+h1{font-size:27px;letter-spacing:-.5px;margin:6px 0 4px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#5c6775;margin:26px 0 8px;border-bottom:1px solid #e2e6ec;padding-bottom:5px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:.9em}
+li{margin:3px 0} footer{margin-top:40px;color:#5c6775;font-size:12.5px}
+@media (prefers-color-scheme:dark){body{background:#0f1115;color:#e7e9ee}h2{border-color:#242a33}code{background:#1b2028}}
+</style></head><body>
+<p class="kicker">IT ve OT Altyapı · firewall-review</p>
+<h1>Güvenlik duvarı kural gözden geçirmesi</h1>
+<h2>Amaç</h2>
+<p>Kural setindeki gereksiz, eskimiş ve fazla izinli maddeleri temizlemek.</p>
+<h2>Ne zaman</h2>
+<p>Üç ayda bir; olay sonrası; denetim öncesi.</p>
+<h2>Sahip</h2>
+<p>Ağ güvenliği; uygulama sahipleriyle.</p>
+<h2>Girdiler</h2>
+<ul>
+<li>Kural seti ve hit sayaçları</li>
+<li>Akış diyagramı</li>
+<li>Değişiklik kayıtları</li>
+</ul>
+<h2>Adımlar</h2>
+<ul>
+<li>1. Kuralları amaçlarına göre grupla.</li>
+<li>2. Sıfır hit alan kuralları işaretle (dikkatli: mevsimsel olabilir).</li>
+<li>3. Any-any ve geniş port aralığı kurallarını listele.</li>
+<li>4. Her kural için sahip ve gerekçe iste.</li>
+<li>5. Kaldırma öncesi simülasyon/trafik analizi yap.</li>
+<li>6. Kaldırma takvimini düşük riskli pencerelere koy.</li>
+<li>7. Değişiklikleri yedekle ve geri dönüş planı hazırla.</li>
+<li>8. Sonucu ve kalan riskleri raporla.</li>
+</ul>
+<h2>Kabul kanıtı</h2>
+<ul>
+<li>Kural envanteri ve sahipleri</li>
+<li>Kaldırılan kurallar listesi</li>
+<li>Kalan risk kaydı</li>
+</ul>
+<h2>Tuzaklar</h2>
+<ul>
+<li>Hit sayacı sıfır diye kuralı hemen silmek; yıllık işler kesilir.</li>
+<li>Kural sahibi olmadan set büyütmek; kimse kaldırmaya cesaret edemez.</li>
+<li>Değişikliği test etmeden üretime almak.</li>
+</ul>
+<h2>Kaynak</h2>
+<p>ISO/IEC 27001 ağ güvenliği; IEC 62443 bölge/koridor modeli; kurumsal güvenlik politikası.</p>
+<footer>dc-field-kit · şablon: projeye ve yerel mevzuata göre uyarlanır · <a href="../index.html">tüm listeler</a></footer>
+</body></html>

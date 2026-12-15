@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiber optik kabul: OTDR ve kayıp bütçesi — dc-field-kit</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0 auto;max-width:820px;padding:32px 22px 60px;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1b2430}
+a{color:#2f6fdb} .kicker{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#5c6775}
+h1{font-size:27px;letter-spacing:-.5px;margin:6px 0 4px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#5c6775;margin:26px 0 8px;border-bottom:1px solid #e2e6ec;padding-bottom:5px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:.9em}
+li{margin:3px 0} footer{margin-top:40px;color:#5c6775;font-size:12.5px}
+@media (prefers-color-scheme:dark){body{background:#0f1115;color:#e7e9ee}h2{border-color:#242a33}code{background:#1b2028}}
+</style></head><body>
+<p class="kicker">Devreye Alma · fiber-otdr</p>
+<h1>Fiber optik kabul: OTDR ve kayıp bütçesi</h1>
+<h2>Amaç</h2>
+<p>Fiber hattın süreklilik, kayıp ve yansıma açısından tasarım bütçesini karşıladığını belgelemek.</p>
+<h2>Ne zaman</h2>
+<p>Fiber çekimi ve splice/konnektör işleri bittikten sonra, sistem devreye alınmadan önce.</p>
+<h2>Sahip</h2>
+<p>Fiber teknisyeni; ölçümü devreye alma mühendisi doğrular.</p>
+<h2>Girdiler</h2>
+<ul>
+<li>Fiber güzergâh planı ve splice şeması</li>
+<li>Kalibre OTDR ve güç ölçer</li>
+<li>Tasarım kayıp bütçesi</li>
+</ul>
+<h2>Adımlar</h2>
+<ul>
+<li>1. Her fiberi iki yönlü OTDR ile ölç (1310/1550 nm).</li>
+<li>2. Olay tablosunu (event table) kaydet: mesafe, kayıp, yansıma.</li>
+<li>3. Splice kayıplarını bütçeyle karşılaştır (tipik hedef: splice başına ≤0,1 dB).</li>
+<li>4. Konnektör kaybını ölç (tipik hedef: ≤0,3 dB).</li>
+<li>5. Toplam hat kaybını güç ölçerle doğrula; OTDR ile tutarlı mı bak.</li>
+<li>6. Yansıma (ORL) değerini kontrol et; yüksek yansıma veri hatasını artırır.</li>
+<li>7. Şüpheli noktayı işaretle, onarım sonrası aynı fiberi yeniden ölç.</li>
+<li>8. Ölçüm dosyalarını fiber numarasıyla arşivle.</li>
+</ul>
+<h2>Kabul kanıtı</h2>
+<ul>
+<li>Fiber bazında OTDR eğrisi ve olay tablosu</li>
+<li>Güç ölçüm değerleri</li>
+<li>Bütçe karşılaştırma tablosu</li>
+</ul>
+<h2>Tuzaklar</h2>
+<ul>
+<li>Tek yönlü ölçümle karar vermek; asimetrik kayıp sorunları görünmez.</li>
+<li>Kirli konnektörü temizlemeden ölçüp &#x27;fiber kötü&#x27; demek.</li>
+<li>OTDR dosyalarını kaybetmek; sonraki arızada karşılaştırma yapılamaz.</li>
+</ul>
+<h2>Kaynak</h2>
+<p>TIA-568 (yapısal kablolama), IEC 61280-4 (OTDR ölçümü), proje kayıp bütçesi.</p>
+<footer>dc-field-kit · şablon: projeye ve yerel mevzuata göre uyarlanır · <a href="../index.html">tüm listeler</a></footer>
+</body></html>
