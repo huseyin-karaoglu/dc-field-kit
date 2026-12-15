@@ -33,7 +33,7 @@ yükümlülükleri artıyor. Denetim, "yaptık" demeyi değil **kanıt gösterme
 ```bash
 git clone https://github.com/husseyinkaraoglu-alt/dc-field-kit.git
 cd dc-field-kit
-python3 build.py            # site/ üretir ve doğrular
+python3 build.py            # docs/ üretir ve doğrular
 python3 -m unittest discover -s tests -t . -v
 ```
 

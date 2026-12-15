@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "checklists"
-OUT = ROOT / "site"
+OUT = ROOT / "docs"
 HEADINGS = ["Amaç", "Ne zaman", "Sahip", "Girdiler", "Adımlar", "Kabul kanıtı", "Tuzaklar", "Kaynak"]
 MIN_STEPS = 6
 MIN_DOCS = 50
