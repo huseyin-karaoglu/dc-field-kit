@@ -12,7 +12,7 @@ yapılan hatalar.
 ## Neden
 
 Devreye alma ve tesis işletmesinde en pahalı hata, **kanıtlanmamış iş**: test edilmiş görünen ama
-kaydı olmayan kabul, "bir şey yok" denilen vardiya devri, kağıtta kalan acil durum planı. Bu kit
+kaydı olmayan kabul, "bir şey yok" denilen vardiya devri, kâğıtta kalan acil durum planı. Bu kit
 her işi ölçülebilir bir kanıta bağlar.
 
 İkinci neden: 2026-2028'de AB tarafında EED enerji raporlaması, NIS2 ve DORA denetim izi
@@ -59,5 +59,5 @@ Derleyici eksik başlık, 6'dan az adım veya tekrarlı kimlik varsa **başarıs
 
 MIT — bkz. [LICENSE](LICENSE).
 
-Yazan: **Hüseyin Karaoğlu** — 20+ yıl IT/ICT altyapı, veri merkezi ve kritik tesis; test ve devreye
-alma yöneticiliği (HGS/ITS mega projeleri, AKM/FKM, fiber omurga, SCADA/CCTV/ANPR).
+Yazan: **Hüseyin Karaoğlu** — Kritik Altyapı ve Veri Merkezi Yöneticisi · 20+ yıl BT altyapı; 2018'den beri test ve
+devreye alma yöneticiliği (HGS/ITS mega projeleri, AKM/FKM, fiber omurga, SCADA/CCTV/ANPR).
