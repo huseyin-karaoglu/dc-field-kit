@@ -4,7 +4,7 @@ Kritik tesis ve veri merkezi operasyonları için **50 saha kontrol listesi**. H
 kapsar: ne zaman kullanılacağı, kimin sahibi olduğu, girdileri, adımları, **kabul kanıtı** ve sık
 yapılan hatalar.
 
-**Canlı site:** https://husseyinkaraoglu-alt.github.io/dc-field-kit/ (50 sayfa)
+**Canlı site:** https://huseyin-karaoglu.github.io/dc-field-kit/ (50 sayfa)
 
 > Şablon niteliğindedir. Projeye, tesis tipine ve yerel mevzuata göre uyarlanır; tek başına uyum
 > beyanı değildir. Her liste "Kabul kanıtı" bölümüyle biter — kanıt tanımlamayan liste işe yaramaz.
@@ -31,7 +31,7 @@ yükümlülükleri artıyor. Denetim, "yaptık" demeyi değil **kanıt gösterme
 ## Kullanım
 
 ```bash
-git clone https://github.com/husseyinkaraoglu-alt/dc-field-kit.git
+git clone https://github.com/huseyin-karaoglu/dc-field-kit.git
 cd dc-field-kit
 python3 build.py            # docs/ üretir ve doğrular
 python3 -m unittest discover -s tests -t . -v
