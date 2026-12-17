@@ -106,7 +106,7 @@ li{{margin:3px 0}} footer{{margin-top:40px;color:#5c6775;font-size:12.5px}}
 <p class="kicker">{html.escape(doc['group'])} · {doc['id']}</p>
 <h1>{html.escape(doc['title'])}</h1>
 {body}
-<footer>dc-field-kit · şablon: projeye ve yerel mevzuata göre uyarlanır · <a href="../index.html">tüm listeler</a></footer>
+<footer>dc-field-kit · şablon: projeye ve yerel mevzuata göre uyarlanır · <a href="index.html">tüm listeler</a></footer>
 </body></html>"""
 
 
@@ -213,6 +213,19 @@ padding:16px 18px;margin:0 0 22px;display:flex;gap:16px;align-items:center;justi
     sim = ROOT / "sim" / "index.html"
     if sim.exists():
         (OUT / "sim.html").write_text(sim.read_text(encoding="utf-8"), encoding="utf-8")
+    # sitemap + 404 (alt sitede kendi 404'ü)
+    base = "https://huseyin-karaoglu.github.io/dc-field-kit/"
+    urls = [base] + [f"{base}{d['id']}.html" for d in docs] + [f"{base}sim.html"]
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (OUT / "404.html").write_text(
+        page({"id": "404", "title": "Sayfa bulunamadı", "group": "dc-field-kit",
+              "sections": {"Amaç": ["Aradığınız sayfa yok."], "Ne zaman": ["—"], "Sahip": ["—"],
+                           "Girdiler": ["—"], "Adımlar": ["1. Ana sayfaya dönün"],
+                           "Kabul kanıtı": ["—"], "Tuzaklar": ["—"], "Kaynak": ["—"]},
+              "steps": ["1. Ana sayfaya dönün"], "path": Path("404")},
+             '<p><a href="index.html">Tüm kontrol listelerine dön</a></p>'), encoding="utf-8")
     (OUT / "index.html").write_text(index, encoding="utf-8")
     print(f"OK: {len(docs)} doküman, {total_steps} adım, {len(groups)} grup → {OUT}")
     return 0
