@@ -255,8 +255,10 @@
     var cls=c.good>0?"good":(c.good<0?"bad":"mid");
     var fb=document.createElement("div");
     fb.className="feedback "+cls;
-    fb.innerHTML="<b>"+(c.good>0?"Doğru karar":(c.good<0?"Riskli karar":"Kısmi"))+"</b>"+c.fb+
-      ' <a href="'+c.doc+'.html">→ ilgili kontrol listesi</a>';
+    fb.innerHTML="<b>"+(c.good>0?"Doğru karar":(c.good<0?"Riskli karar":"Kısmi"))+"</b>"+c.fb;
+    var lnk=document.createElement("a");
+    lnk.href=c.doc+".html"; lnk.textContent="→ ilgili kontrol listesi";
+    fb.appendChild(lnk);
     el.stage.appendChild(fb);
     S.log.push({good:c.good, doc:c.doc});
     el.ticker.textContent="KAYIT: vardiya "+(S.shift+1)+" · "+c.fb;
